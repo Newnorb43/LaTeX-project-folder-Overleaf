@@ -1,0 +1,376 @@
+%===============================================================================
+%  ACADEMIC LIBRARIAN CV TEMPLATE (moderncv, APA 7 citations)
+%===============================================================================
+%  Template by Bronwen K. Maxson Strubbe, 2026. 
+%  Developed with the assistance of Claude Opus 5.6 (Medium). 
+%  Based on the moderncv class  
+%  created by Xavier Danaux (2006--2015) and maintained since 2020 
+%  by the moderncv maintainers: https://github.com/moderncv/moderncv
+%  moderncv is distributed under the LaTeX Project Public License 1.3c.
+%  Tested with moderncv v2.3.1; works on Overleaf). For moderncv's own options and commands,
+%  see its documentation on CTAN: https://ctan.org/pkg/moderncv
+%  Comments (lines starting %  with %) explain where and why this template departs 
+%  from a stock moderncv
+%  file, so you can keep, change, or remove each customization.
+%
+%  This template is shared under CC BY 4.0: you may use and adapt it,
+%  with credit. https://creativecommons.org/licenses/by/4.0/
+
+%  QUICK START
+%   1. Replace the personal details in the "PERSONAL INFORMATION" block.
+%   2. Replace the sample entries in each section with your own. (Feel free to rearrange the %      sections too!)
+%   3. Delete any sections you do not need (each is self-contained).
+%   4. Compile with pdfLaTeX (Overleaf's default).
+%
+%  LATEX BASICS FOR CITATIONS
+%   - Special characters need a backslash:  \&   \%   \$   \#   \_
+%   - Accents:  \'e = é   \'a = á   \'i = í   \~n = ñ   \"u = ü   \c{c} = ç
+%   - Dashes:   -  hyphen (peer-to-peer)
+%               -- en dash for ranges (2019--2023, pp. 71--82)
+%               --- em dash for a break in a sentence
+%   - Quotation marks: ``double'' and `single' (not the " key)
+%   - Italics: \emph{...}   Bold: \textbf{...}
+%   - A % starts a comment; LaTeX ignores everything after it on that line.
+%===============================================================================
+
+\documentclass[11pt,sans]{moderncv}
+% Options: 10pt/11pt/12pt; letterpaper or a4paper; sans or roman.
+
+%-------------------------------------------------------------------------------
+%  FONTS
+%-------------------------------------------------------------------------------
+% Latin Modern scales to any size. Without it, moderncv's 34 pt name triggers
+% the warning "Font shape T1/cmss/m/n in size <34> not available."
+\usepackage{lmodern}
+
+%-------------------------------------------------------------------------------
+%  STYLE AND COLOR
+%-------------------------------------------------------------------------------
+% Styles: classic, casual, banking, oldstyle, fancy.
+% The subsection redesign below is built for classic and casual, which have a
+% left date column. (In banking, it adds a stray colon; use only the bold font.)
+\moderncvstyle{classic}
+% Colors: blue, orange, green, red, purple, grey, black, burgundy.
+\moderncvcolor{blue}
+
+%-------------------------------------------------------------------------------
+%  PAGE LAYOUT
+%-------------------------------------------------------------------------------
+% Adjust scale (0.75--0.85) to fit more or less on each page.
+\usepackage[scale=0.82]{geometry}
+
+% Width of the left (date) column. The moderncv default is narrow; 3.2cm fits
+% full presentation dates such as "2020, Apr. 29--May 2".
+% (Older guides also add \recomputelengths; current moderncv does not need it.)
+\setlength{\hintscolumnwidth}{3.2cm}
+
+% Silence "Overfull \hbox" warnings for lines less than 1pt too wide. Those
+% overhangs are invisible. Warnings of 2pt or more are still worth fixing.
+\hfuzz=1pt
+
+%-------------------------------------------------------------------------------
+%  LONG URLS
+%-------------------------------------------------------------------------------
+% xurl lets URLs break at any character, so long links (SlideShare,
+% repository PDFs) wrap cleanly instead of running into the margin. It
+% replaces the older \PassOptionsToPackage{hyphens}{url} workaround.
+\usepackage{xurl}
+
+%-------------------------------------------------------------------------------
+%  FOOTNOTE FIX
+%-------------------------------------------------------------------------------
+% moderncv leaves out LaTeX's standard footnote layout command, so footnote
+% text prints at the bottom of the page WITHOUT its number. This restores it.
+% See the "Footnotes" note under Professional Appointments for how to place
+% a footnote inside a \cventry or \cvitem.
+\makeatletter
+\providecommand\@makefntext[1]{\parindent 1em\noindent\hb@xt@1.8em{\hss\@makefnmark}#1}
+\makeatother
+
+%-------------------------------------------------------------------------------
+%  MORE VISIBLE SUBSECTION HEADINGS
+%-------------------------------------------------------------------------------
+% Stock moderncv sets subsections in regular weight with no rule, so they are
+% easy to miss. These changes make them bold, add a pale rule in the left
+% column (a lighter version of the section bar), and add white space.
+\renewcommand*{\subsectionfont}{\large\bfseries\upshape}
+
+% The \needspace line keeps a subsection heading from being stranded at the
+% bottom of a page (it needs the needspace package, loaded just below).
+\usepackage{needspace}
+\makeatletter
+\RenewDocumentCommand{\subsection}{sm}{%
+  \par\addvspace{2.5ex}%    space above (moderncv default: 1ex)
+  \needspace{6\baselineskip}%
+  \phantomsection{}%
+  \addcontentsline{toc}{subsection}{#2}%
+  % color1!40 = theme color at 40% strength (lower = paler);
+  % 0.4ex = rule thickness (section bars are about 1ex)
+  \cvitem[0ex]{\textcolor{color1!40}{\raisebox{0.5ex}{\rule{\hintscolumnwidth}{0.4ex}}}}{\strut\subsectionstyle{#2}}%
+  \par\nobreak\addvspace{1.25ex}\@afterheading}%   space below (default: 0.5ex)
+
+% Same idea for main section headings. This copies moderncv's own \section
+% (classic and casual styles) and adds one \needspace line, so a section
+% heading never sits alone at the bottom of a page above its first
+% subsection. Raise or lower 8 to taste.
+\RenewDocumentCommand{\section}{sm}{%
+  \par\addvspace{2.5ex}%
+  \needspace{8\baselineskip}%
+  \phantomsection{}%
+  \addcontentsline{toc}{section}{#2}%
+  \cvitem[0ex]{\strut\raggedleft\raisebox{\baseletterheight}{\color{color1}\rule{\hintscolumnwidth}{0.95ex}}}{\strut\sectionstyle{#2}}%
+  \par\nobreak\addvspace{1ex}\@afterheading}
+\makeatother
+
+%-------------------------------------------------------------------------------
+%  NEW COMMANDS
+%-------------------------------------------------------------------------------
+% \needspace is also handy before a \section that ends up alone at the
+% bottom of a page: put \needspace{6\baselineskip} on the line before it.
+
+% \cvorg{Name}: a bold organization heading that groups several roles, used in
+% the Service section. If fewer than about 4 lines remain on the page, the
+% heading moves to the next page with its entries, so it is never stranded.
+% Raise the 4 if a heading still ends up alone.
+\newcommand*{\cvorg}[1]{\par\addvspace{1ex}\needspace{4\baselineskip}\cvitem[0ex]{}{\textbf{#1}}\nopagebreak}
+
+% \cvkey{Title}: bold italics, used in Professional Development to flag
+% substantial or competitive programs. To change the look everywhere, edit
+% this one line (for example, \textbf{#1} for bold only).
+\newcommand*{\cvkey}[1]{\textbf{\emph{#1}}}
+
+%-------------------------------------------------------------------------------
+%  PERSONAL INFORMATION
+%-------------------------------------------------------------------------------
+\name{First M.}{Lastname}
+\title{Curriculum Vitae}
+\address{123 Street Address}{City, ST 00000}{}
+\phone[mobile]{(000) 000-0000}
+\email{you@example.edu}
+\social[orcid]{0000-0000-0000-0000}
+% Optional: \social[linkedin]{username}  \homepage{www.example.edu}
+
+%===============================================================================
+\begin{document}
+\makecvtitle
+
+%===============================================================================
+\section{Education}
+%===============================================================================
+% \cventry takes SIX arguments, in this order:
+%   {1 Years}{2 Degree or job title}{3 Institution or employer}{4 City}
+%   {5 Grade or other short detail}{6 Description, on its own line}
+% Keep all six pairs of braces, even empty ones. If one is missing, LaTeX
+% grabs whatever comes next and you get errors or odd formatting.
+\cventry{YYYY}{MLIS}{University Name}{City, ST}{}{}
+\cventry{YYYY}{B.A. Major}{University Name}{City, ST}{magna cum laude}{Study Abroad: Program Name, City, Country}
+% For two or more details in argument 6, separate them with \newline.
+
+%===============================================================================
+\section{Professional Appointments}
+%===============================================================================
+% BULLETS: put the itemize list INSIDE argument 6 so the bullets line up with
+% the second column. Note the two closing braces: one ends itemize, one ends
+% \cventry. (On its own, itemize starts at the page margin instead.)
+% Use past tense for jobs you have left.
+\cventry{YYYY--Present}{Job Title}{University Name}{Library Name}{City, ST}{%
+\textit{Rank:} Associate Librarian
+\begin{itemize}
+  \item Lead planning, development, and operations of instruction and research services
+  \item Develop campus partnerships for outreach and curricular impact
+\end{itemize}}
+
+% SEVERAL ROLES AT ONE EMPLOYER: when a title and a rank changed at different
+% times, give the employer one entry and list each title and rank with its
+% own dates. This avoids implying that both changed together.
+%
+% STRAY COMMA: moderncv always puts a comma before argument 3, even when
+% argument 2 is empty, so the line would start with ", University...".
+% Put the employer in argument 2 instead. Argument 2 prints in bold; the
+% \textnormal{\itshape ...} wrapper cancels the bold and sets it in italics.
+\cventry{YYYY--YYYY}{\textnormal{\itshape University Name}}{Library Name}{City, ST}{}{%
+\textbf{Coordinator Title} (YYYY--YYYY)\newline
+\textbf{Earlier Job Title} (YYYY--YYYY)\newline
+\textit{Rank:} Associate Librarian (YYYY--YYYY); Assistant Librarian (YYYY--YYYY)
+\begin{itemize}
+  \item Coordinated information literacy instruction program
+  \item Served as subject specialist for Subject Area
+\end{itemize}}
+
+% FOOTNOTES: a plain \footnote inside \cventry or \cvitem may vanish or print
+% as a lettered note under the entry. Split it in two: \protect\footnotemark
+% inside the entry, and \footnotetext right after the entry. (Needs the
+% footnote fix in the preamble.) If text follows the mark, use
+% \protect\footnotemark\ (backslash-space) to keep the space.
+\cventry{YYYY--YYYY}{Job Title}{Current University Name\protect\footnotemark}{City, ST}{}{%
+\textit{Rank:} Assistant Librarian}
+\footnotetext{Formerly Former University Name (ABBREVIATION).}
+
+%===============================================================================
+\section{Refereed Publications}
+%===============================================================================
+% CITATIONS: APA 7, with the year moved to the left column (repeating it
+% after the authors is redundant on a CV). Bold your own name with \textbf.
+%   Journal article: Authors. Title in sentence case. \emph{Journal},
+%     \emph{Volume}(Issue), pages. DOI as https://doi.org/... in \url{}.
+%   Put a comma before \& when there are two or more authors.
+%   Articles with article numbers instead of pages: "Article 102345".
+%
+% SYMBOL KEY: an empty-column \cvitem lines notes up with your citations.
+% Mark an entry by putting the symbol at the start of its citation.
+% Use \textdagger{} (with the braces) to keep the space after the symbol.
+\cvitem{}{\small *Authors listed alphabetically as equal contributors}
+\cvitem{}{\small \textdagger{} Indicates an award, such as a Top 20 Instruction Article of the Year}
+
+% ACCEPTED, NOT YET PUBLISHED: use "In press" in the date column and omit
+% volume, issue, and pages until assigned. Use it only after final acceptance;
+% list submitted or in-progress work under a separate heading.
+\cvitem{In press}{\textbf{Lastname, F. M.}, \& Coauthor, A. A. Article title in sentence case. \emph{Journal Title}.}
+
+\cvitem{YYYY}{*\textdagger{}Coauthor, A. A., \textbf{Lastname, F. M.}, \& Coauthor, B. B. Article title in sentence case: Subtitle. \emph{Journal Title}, \emph{21}(4), 859--884. \url{https://doi.org/10.0000/example}}
+
+%===============================================================================
+\section{Book Chapters}
+%===============================================================================
+% Editors appear in the order printed in the book, initials first.
+\cvitem{YYYY}{\textbf{Lastname, F. M.}, \& Coauthor, A. A. Chapter title. In E. E. Editor, F. F. Editor, \& G. G. Editor (Eds.), \emph{Book title in sentence case} (pp. 300--310). Publisher. \url{https://example.org}}
+
+%===============================================================================
+\section{Non-Refereed Publications}
+%===============================================================================
+\subsection{Conference Proceedings}
+\cvitem{YYYY}{\textbf{Lastname, F. M.} Paper title. In \emph{Proceedings title} (Vol. 3, pp. 7--14). Publisher. \url{https://example.org}}
+
+\subsection{Newsletter Items \& Blog Posts}
+% Blog posts italicize the BLOG name, not the post title.
+% APA 7 drops "Retrieved from."
+\cvitem{YYYY, Mon. DD}{\textbf{Lastname, F. M.} Post title in sentence case. \emph{Blog Name}. \url{https://example.org}}
+
+\subsection{Code Projects}
+%notes
+\cvitem{YYY, mon. DD}{}
+
+%===============================================================================
+\section{Library Exhibits}
+%===============================================================================
+% For a CV, lead with the project team (your contribution), then credit the
+% artists. Mark your role in parentheses.
+\cvitem{YYYY, Mon. DD--Mon. DD}{Curator, A. (Curator), \textbf{Lastname, F. M. (Project Manager)}, \& Member, B. \emph{Exhibition Title} [Art exhibition]. Gallery Name, University Name, City, ST.
+\begin{itemize}
+  \item Creative works by: Artist, A., Artist, B., \& Artist, C.
+\end{itemize}}
+
+%===============================================================================
+\section{Presentations}
+%===============================================================================
+% Reviewers look for range, so this section is grouped by type, with the
+% format also labeled in brackets after each title (APA style).
+% Full dates (month and day) go in the left column, as APA requires.
+% Common labels: [Conference presentation] [Poster presentation]
+%   [Panel presentation] [Lightning talk] [Roundtable presentation]
+%   [Webinar] [Workshop] [Invited presentation]
+% Note your role when it is not obvious: (Facilitators), (Moderator),
+% (Co-Organizer). Label something peer-reviewed only if it was.
+\subsection{Invited Presentations}
+\cvitem{YYYY, Mon. DD}{\textbf{Lastname, F. M.} \emph{Presentation title in sentence case} [Invited presentation]. Conference or Host Name, City, ST.}
+
+\subsection{Peer-Reviewed Presentations}
+% ACCEPTED, NOT YET GIVEN: add "accepted" inside the brackets (it would wrap
+% awkwardly in the narrow date column). Delete it after the conference.
+\cvitem{YYYY, Mon.}{Coauthor, A. A., \textbf{Lastname, F. M.}, \& Coauthor, B. B. (Facilitators). \emph{Session title} [Roundtable presentation, accepted]. Association of College \& Research Libraries (ACRL) Conference, City, ST.}
+
+% PANELS: name your contribution, then the panel in italics.
+\cvitem{YYYY, Mon.}{\textbf{Lastname, F. M.} \emph{Your paper title}. In \emph{Panel title in sentence case} [Panel]. Conference Name, City, ST. \url{https://example.org}}
+
+\subsection{Posters and Lightning Talks}
+\cvitem{YYYY, Mon.}{\textbf{Lastname, F. M.}, \& Coauthor, A. A. \emph{Poster title} [Poster presentation]. Conference Name, City, ST.}
+
+\subsection{Webinars, Workshops, and Campus Presentations}
+% A canceled conference talk given in another format: list it as what it
+% became, with a note about its origin.
+\cvitem{YYYY, Mon. DD}{\textbf{Lastname, F. M.} \emph{Title} [Webinar]. Host Organization Webinar Series. \url{https://example.org} (Originally accepted as a poster for Conference Name; conference canceled.)}
+
+%===============================================================================
+\section{Guest Lectures and Invited Talks}
+%===============================================================================
+\cvitem{YYYY, Mon.}{\textbf{Lastname, F. M.} \emph{Lecture title} [Virtual guest lecture]. Course Name, University Name, City, ST. Invited by Name, Title.}
+
+%===============================================================================
+\section{Service}
+%===============================================================================
+% Grouped by scope (international, national, state, university, community),
+% a common review-file convention. Within each group, \cvorg headings collect
+% the roles you held in one organization. Dates go in the left column.
+% Sub-roles go on extra lines with \newline and their own dates.
+\subsection{International}
+\cvorg{Organization Name (ABBR)}
+\cvitem{YYYY--YYYY}{Elected Member-at-Large\newline Volunteer, Task Force Name (YYYY--YYYY)}
+\cvitem{YYYY--YYYY}{Appointed Chair, Committee Name}
+
+\subsection{National}
+\cvorg{Association of College \& Research Libraries (ACRL)}
+\cvitem{YYYY--YYYY}{Appointed Member, Committee Name\newline Managed budget of \$00,000}
+
+\subsection{University and Institutional}
+\cvorg{University Name}
+\cvitem{YYYY--Present}{Member, Task Force Name}
+
+\subsection{External Reviewer for Promotion and Tenure}
+% Name the institution only, never the candidate.
+\cvitem{YYYY}{University Name}
+
+\subsection{Editorial Responsibilities}
+\cvitem{YYYY}{Peer Reviewer, \emph{Book or Journal Title}. \url{https://example.org}}
+
+\subsection{Community and Public}
+\cvitem{YYYY}{Volunteer, Organization Name, City, ST}
+
+%===============================================================================
+\section{Professional Memberships}
+%===============================================================================
+% Newest first, with years. Spell out each name with its abbreviation.
+% Committee before subcommittee: "Committee Name: Subcommittee Name".
+\cvitem{YYYY--Present}{Seminar on the Acquisition of Latin American Library Materials (SALALM)
+\begin{itemize}
+  \item Committee Name: Subcommittee Name (YYYY--Present)
+\end{itemize}}
+\cvitem{YYYY--YYYY}{American Library Association (ALA)}
+
+%===============================================================================
+\section{Fellowships, Grants, \& Honors}
+%===============================================================================
+% Date = year awarded; put project dates in the description.
+% State your role (PI, Co-PI) and the amount.
+\subsection{Grants}
+\cvitem{YYYY}{Grant Name, Funder, \$0,000\newline
+Project description (AY YYYY--YYYY)
+\begin{itemize}
+  \item Co-PIs: \textbf{Lastname, F. M.}, \& Colleague, A.
+\end{itemize}}
+
+\subsection{Honors}
+% Honor societies: the year inducted is enough; membership is lifelong.
+\cvitem{YYYY}{Beta Phi Mu, International Library \& Information Studies Honor Society}
+
+%===============================================================================
+\section{Professional Trainings \& Development}
+%===============================================================================
+% A long section suits a full review file. For job applications, consider a
+% "Selected" version covering the last three to five years.
+% Show the year once; leave the date column empty for the rest of that year.
+\cvitem{}{\small Substantial or competitive programs and courses are shown in \textbf{bold}.}
+\cvitem{YYYY}{\cvkey{Competitive Institute Name}, Provider (Mon.)}
+\cvitem{}{\emph{Webinar Title}, Provider (Mon.)}
+\cvitem{}{Conference Name, City, ST (Mon.)}  % conference names stay roman
+
+%===============================================================================
+\section{Skills}
+%===============================================================================
+\cvitem{}{LibGuides CMS and LibApps, Zotero, Microsoft Office, Canvas, Digital accessibility for documents and HTML}
+
+%===============================================================================
+\section{Languages}
+%===============================================================================
+\cvitem{}{English (native), Spanish (fluent)}
+
+\end{document}
