@@ -7,18 +7,19 @@
 %  created by Xavier Danaux (2006--2015) and maintained since 2020 
 %  by the moderncv maintainers: https://github.com/moderncv/moderncv
 %  moderncv is distributed under the LaTeX Project Public License 1.3c.
-%  Tested with moderncv v2.3.1; works on Overleaf). For moderncv's own options and commands,
-%  see its documentation on CTAN: https://ctan.org/pkg/moderncv
-%  Comments (lines starting %  with %) explain where and why this template departs 
-%  from a stock moderncv
+%  Tested with moderncv v2.3.1; works on Overleaf). For moderncv's own options and 
+%  commands, see its documentation on CTAN: https://ctan.org/pkg/moderncv
+%  Comments (lines starting %  with %) explain where and why this 
+%  template departs from a stock moderncv
 %  file, so you can keep, change, or remove each customization.
 %
 %  This template is shared under CC BY 4.0: you may use and adapt it,
 %  with credit. https://creativecommons.org/licenses/by/4.0/
-
+%
 %  QUICK START
 %   1. Replace the personal details in the "PERSONAL INFORMATION" block.
-%   2. Replace the sample entries in each section with your own. (Feel free to rearrange the %      sections too!)
+%   2. Replace the sample entries in each section with your own. 
+%   (Feel free to rearrange the sections too!)
 %   3. Delete any sections you do not need (each is self-contained).
 %   4. Compile with pdfLaTeX (Overleaf's default).
 %
@@ -83,8 +84,12 @@
 % text prints at the bottom of the page WITHOUT its number. This restores it.
 % See the "Footnotes" note under Professional Appointments for how to place
 % a footnote inside a \cventry or \cvitem.
+%
+%Makes footnote numbers appear, with wrapped lines indented under the text%
 \makeatletter
-\providecommand\@makefntext[1]{\parindent 1em\noindent\hb@xt@1.8em{\hss\@makefnmark}#1}
+\providecommand\@makefntext[1]{%
+  \noindent\hangindent=1.8em\hangafter=1%
+  \hb@xt@1.8em{\hss\@makefnmark\hspace{0.3em}}#1}
 \makeatother
 
 %-------------------------------------------------------------------------------
@@ -247,9 +252,10 @@
 \cvitem{YYYY, Mon. DD}{\textbf{Lastname, F. M.} Post title in sentence case. \emph{Blog Name}. \url{https://example.org}}
 
 \subsection{Code Projects}
-%notes
-\cvitem{YYY, mon. DD}{}
+\cvitem{YYYY, Mon. DD}{}
 
+\subsection{Datasets}
+\cvitem{YYYY, Mon. DD}{}
 %===============================================================================
 \section{Library Exhibits}
 %===============================================================================
@@ -288,7 +294,7 @@
 \subsection{Webinars, Workshops, and Campus Presentations}
 % A canceled conference talk given in another format: list it as what it
 % became, with a note about its origin.
-\cvitem{YYYY, Mon. DD}{\textbf{Lastname, F. M.} \emph{Title} [Webinar]. Host Organization Webinar Series. \url{https://example.org} (Originally accepted as a poster for Conference Name; conference canceled.)}
+\cvitem{YYYY, Mon. DD}{\textbf{Lastname, F. M.} \emph{Title} [Webinar]. Host Organization Webinar Series. \url{https://example.org}}
 
 %===============================================================================
 \section{Guest Lectures and Invited Talks}
@@ -330,9 +336,9 @@
 %===============================================================================
 % Newest first, with years. Spell out each name with its abbreviation.
 % Committee before subcommittee: "Committee Name: Subcommittee Name".
-\cvitem{YYYY--Present}{Seminar on the Acquisition of Latin American Library Materials (SALALM)
+\cvitem{YYYY--Present}{Association of College \& Research Libraries (ACRL)
 \begin{itemize}
-  \item Committee Name: Subcommittee Name (YYYY--Present)
+  \item Committee Name (YYYY--Present)
 \end{itemize}}
 \cvitem{YYYY--YYYY}{American Library Association (ALA)}
 
@@ -357,16 +363,18 @@ Project description (AY YYYY--YYYY)
 %===============================================================================
 % A long section suits a full review file. For job applications, consider a
 % "Selected" version covering the last three to five years.
-% Show the year once; leave the date column empty for the rest of that year.
+% Suggestion: Show the year once; leave the date column empty for the rest of that 
+% year for a cleaner look.
 \cvitem{}{\small Substantial or competitive programs and courses are shown in \textbf{bold}.}
 \cvitem{YYYY}{\cvkey{Competitive Institute Name}, Provider (Mon.)}
 \cvitem{}{\emph{Webinar Title}, Provider (Mon.)}
-\cvitem{}{Conference Name, City, ST (Mon.)}  % conference names stay roman
+\cvitem{}{Conference Name, City, ST (Mon.)} 
+% conference names stay roman (not italics)
 
 %===============================================================================
 \section{Skills}
 %===============================================================================
-\cvitem{}{LibGuides CMS and LibApps, Zotero, Microsoft Office, Canvas, Digital accessibility for documents and HTML}
+\cvitem{}{LibGuides CMS, Zotero, Microsoft Office, Canvas CMS, HTML}
 
 %===============================================================================
 \section{Languages}
